@@ -17,8 +17,8 @@ Older versions of Visual Studio may work but have not been tested.
 - [.Net Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework) - This can optionally be installed
 as part of the Visual Studio 2022 installation as well.
 - [Node.js](https://nodejs.org/) 20.x (20.19 or later), 22.x (22.12 or later), or 24+ (required by Angular 21) and
-  npm. Node 18 (the version in `.nvmrc`) and Node 22.0-22.11 fail at `npm run build`; odd-numbered releases such as
-  Node 23 are unsupported (the CLI only warns).
+  npm. Node 18 (the version in `.nvmrc`) and Node 22.0-22.11 fail at `npm run build`. Node 23 is outside the supported
+  range but the CLI only warns on it.
 
 ## Getting Started
 - Clone repository: `git clone https://github.com/COG-GTM/angularjs-asp-net48-mvc5.git`.

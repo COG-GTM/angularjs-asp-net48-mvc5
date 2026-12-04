@@ -12,11 +12,12 @@ AngularJS + jQuery app; that code has been replaced by an Angular CLI build.
 
 - Windows 10/11 - Older versions of Windows may work but have not been tested.
 - [Visual Studio 2022](https://visualstudio.microsoft.com/downloads/) - The free *Community Edition* is sufficient.
+Install the *ASP.NET and web development* workload, which provides the web application build targets and IIS Express.
 Older versions of Visual Studio may work but have not been tested.
 - [.Net Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework) - This can optionally be installed
 as part of the Visual Studio 2022 installation as well.
-- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (required by Angular 21) and npm. Older versions, including
-  Node 18 from `.nvmrc`, fail at `npm run build`.
+- [Node.js](https://nodejs.org/) 20.x (20.19 or later), 22.x (22.12 or later), or 24+ (required by Angular 21) and
+  npm. Other versions, including Node 18 from `.nvmrc` and Node 22.0-22.11, fail at `npm run build`.
 
 ## Getting Started
 - Clone repository: `git clone https://github.com/COG-GTM/angularjs-asp-net48-mvc5.git`.

@@ -1,13 +1,12 @@
-# AngularJS with .NET Framework
-A demo project using AngularJS, .NET Framework 4.8, and ASP.NET MVC 5.
+# Angular with .NET Framework
+A demo project that serves an Angular 21 app from an ASP.NET MVC 5 site on .NET Framework 4.8. It started as an
+AngularJS + jQuery app; that code has been replaced by an Angular CLI build.
 
 ## Features
 
-- XLTS for AngularJS - installed using npm
-- jQuery 3.6.3 - installed using npm
+- Angular 21 - installed using npm and built with the Angular CLI into `Content/app/browser/`
 - .NET Framework 4.8
-- ASP.NET MVC 5
-- Bundling using [Microsoft.AspNet.Web.Optimization](https://docs.microsoft.com/en-us/aspnet/mvc/overview/performance/bundling-and-minification)
+- ASP.NET MVC 5 host page (`Views/Landing/Index.cshtml`) that loads the Angular build output
 
 ## Prerequisites
 
@@ -16,19 +15,16 @@ A demo project using AngularJS, .NET Framework 4.8, and ASP.NET MVC 5.
 Older versions of Visual Studio may work but have not been tested.
 - [.Net Framework 4.8](https://dotnet.microsoft.com/en-us/download/dotnet-framework) - This can optionally be installed
 as part of the Visual Studio 2022 installation as well.
+- [Node.js](https://nodejs.org/) 20.19+ or 22.12+ (required by Angular 21) and npm. Older versions, including
+  Node 18 from `.nvmrc`, fail at `npm run build`.
 
 ## Getting Started
-- Make sure you have configured your authentication with the XLTS.dev registry by supplying your token in the `.npmrc` file in your user home directory.
-
-  > **Note**
-  > If you don't have a token for the XLTS.dev registry, you can use the LTS AngularJS packages - see the next section.
-
-- Clone repository: `git clone https://github.com/xlts-dev/angularjs-asp-net48-mvc5.git`.
+- Clone repository: `git clone https://github.com/COG-GTM/angularjs-asp-net48-mvc5.git`.
 - Switch to the project's directory: `cd angularjs-asp-net48-mvc5`.
-- Install npm packages: `npm install`.
-- Open the project in Visual Studio.
-- Run the project by pressing the `F5` key or using the green start button in the toolbar. This will launch your web
-  browser and display the web application.
-
-## AngularJS LTS packages
-If you want to use the LTS packages, you have to run `npm run switch-to-lts-packages` script instead of `npm install`.
+- Install npm packages: `npm install`. No XLTS.dev registry token is needed. This also runs `npx playwright install`,
+  which downloads the Playwright browsers.
+- Build the Angular app into `Content/app/browser/`: `npm run build`. Visual Studio does not run this step, and the
+  page stays blank without it. Rerun it (or use `npm run watch`) after changing files in `src/`.
+- Open the project in Visual Studio. NuGet packages are restored from `packages.config` on the first build.
+- Run the project by pressing the `F5` key or using the green start button in the toolbar. IIS Express serves the site
+  at `http://localhost:51267/` and opens it in your web browser.
